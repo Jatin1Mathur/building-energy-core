@@ -1,0 +1,10 @@
+# Gebäudemodernisierungsgesetz (GModG), in force since July 2026, replacing the GEG.
+# The GEG rule "65 % renewable heat for every new heating system" was abolished.
+# Instead, new gas or oil heating systems must use a rising minimum share of biomethane /
+# bio-oil / synthetic fuels ("Biotreppe"). Source: Bundestag printed paper 21/6278.
+version: "2026-07"
+bio_fuel_quota_new_fossil_heating:
+  - {from_year: 2029, share: 0.10}
+  - {from_year: 2030, share: 0.15}
+  - {from_year: 2035, share: 0.30}
+  - {from_year: 2040, share: 0.60}

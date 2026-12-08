@@ -1,0 +1,78 @@
+# Renovation options for the 1970s single-family house.
+# Costs are illustrative full costs incl. VAT (2026), typical of German market studies;
+# replace them with real offers for an actual project.
+# Lifetimes and maintenance shares follow VDI 2067-1 orders of magnitude.
+existing_generator:
+  kind: gas_boiler
+  label: Existing gas boiler (1995)
+  seasonal_efficiency: 0.80
+  new_installation: false
+existing_maintenance_eur_per_year: 300
+
+# Reusable measure packages, referenced by name from the options below
+packages:
+  envelope:
+    - kind: insulate
+      label: External wall insulation (ETICS 16 cm)
+      element_type: wall
+      thickness_m: 0.16
+      conductivity_w_per_mk: 0.035
+      cost_eur_per_m2: 200
+      lifetime_years: 40
+    - kind: insulate
+      label: Top-floor ceiling insulation 20 cm
+      element_type: roof
+      thickness_m: 0.20
+      conductivity_w_per_mk: 0.035
+      cost_eur_per_m2: 55
+      lifetime_years: 40
+    - kind: insulate
+      label: Cellar ceiling insulation 10 cm
+      element_type: floor
+      thickness_m: 0.10
+      conductivity_w_per_mk: 0.035
+      cost_eur_per_m2: 75
+      lifetime_years: 40
+    - kind: windows
+      label: Triple-glazed windows
+      u_value: 0.95
+      g_value: 0.50
+      air_change_rate_after: 0.6
+      cost_eur_per_m2: 850
+      lifetime_years: 30
+
+gas_boiler: &gas_boiler
+  kind: heating
+  label: New gas condensing boiler
+  investment_eur: 13000
+  lifetime_years: 20
+  maintenance_share_per_year: 0.03
+  generator: {kind: gas_boiler, label: New gas condensing boiler, seasonal_efficiency: 0.92}
+
+options:
+  - name: A - Keep existing boiler (reference)
+    measures: []
+  - name: B - New gas boiler
+    measures:
+      - *gas_boiler
+  - name: C - Heat pump, radiators 55 °C
+    measures:
+      - kind: heating
+        label: Air-source heat pump
+        investment_eur: 30000
+        lifetime_years: 18
+        maintenance_share_per_year: 0.025
+        generator: {kind: heat_pump, design_flow_temperature_c: 55}
+  - name: D - Envelope + new gas boiler
+    packages: [envelope]
+    measures:
+      - *gas_boiler
+  - name: E - Envelope + heat pump 45 °C
+    packages: [envelope]
+    measures:
+      - kind: heating
+        label: Air-source heat pump
+        investment_eur: 27000   # smaller unit: heat load falls by more than half
+        lifetime_years: 18
+        maintenance_share_per_year: 0.025
+        generator: {kind: heat_pump, design_flow_temperature_c: 45}

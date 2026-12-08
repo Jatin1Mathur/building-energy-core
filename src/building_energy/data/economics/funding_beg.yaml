@@ -1,0 +1,43 @@
+# BEG EM (Bundesförderung für effiziente Gebäude - Einzelmaßnahmen), owner-occupied
+# single-family house. Rules after the reform that came into force with the GModG on 21.07.2026.
+# Sources: BEG EM guideline of 17.08.2026; Öko-Zentrum NRW summary "Reform der BEG", 18.08.2026.
+# Each schedule entry only lists what changes; earlier values carry forward.
+# UPDATE this file when the guideline changes - the calculation core reads it at run time.
+version: "2026-08-18"
+
+heating:  # heat pumps (KfW 458)
+  schedule:
+    - valid_from: 2026-07-21
+      base_rate: 0.30
+      eu_value_added_bonus: 0.0
+      climate_speed_bonus: 0.16       # replacing a working fossil heating, owner-occupied
+      eligible_costs_first_unit_eur: 28000
+    # Base rate for heat pumps falls to 15 % in Q1 2027 and a 15 % bonus for EU-made units starts.
+    # The exact date is not yet published; 01.02.2027 is assumed (same date as the next step).
+    - valid_from: 2027-02-01
+      base_rate: 0.15
+      eu_value_added_bonus: 0.15
+      climate_speed_bonus: 0.12
+      eligible_costs_first_unit_eur: 27250
+    - {valid_from: 2027-08-01, climate_speed_bonus: 0.08, eligible_costs_first_unit_eur: 26500}
+    - {valid_from: 2028-02-01, climate_speed_bonus: 0.04, eligible_costs_first_unit_eur: 25750}
+    - {valid_from: 2028-08-01, climate_speed_bonus: 0.00, eligible_costs_first_unit_eur: 25000}
+    - {valid_from: 2029-02-01, eligible_costs_first_unit_eur: 24250}
+    - {valid_from: 2029-08-01, eligible_costs_first_unit_eur: 23500}
+    - {valid_from: 2030-02-01, eligible_costs_first_unit_eur: 22750}
+    - {valid_from: 2030-08-01, eligible_costs_first_unit_eur: 22000}
+  # Income bonus by taxable household income (EUR); thresholds +10,000 EUR with a minor child.
+  income_bonus:
+    - {up_to_eur: 30000, rate: 0.40}
+    - {up_to_eur: 40000, rate: 0.30}
+    - {up_to_eur: 50000, rate: 0.10}
+  child_threshold_shift_eur: 10000
+  max_rate: 0.70
+  max_rate_low_income: 0.80         # taxable income up to 30,000 EUR (40,000 EUR with child)
+  low_income_limit_eur: 30000
+
+envelope:  # insulation and windows (BAFA)
+  base_rate: 0.15
+  isfp_bonus: 0.05                  # with an individual renovation roadmap (iSFP)
+  eligible_costs_first_unit_eur: 30000
+  eligible_costs_first_unit_with_isfp_eur: 60000

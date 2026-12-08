@@ -1,0 +1,44 @@
+# Energy and CO2 price scenarios for private households, gross prices incl. 19 % VAT.
+# Base year values (2026/27):
+#  - Gas: average household price 11.6 ct/kWh in H1 2026 (Destatis). The CO2 component
+#    (65 EUR/t · 0.201 kg/kWh · 1.19 ≈ 1.6 ct) is modelled separately, so the base is 10.0 ct.
+#  - Heat-pump electricity: special heat-pump tariff, assumption 28 ct/kWh
+#    (general new-customer tariffs about 33 ct/kWh in Dec 2026, heat-pump tariffs are cheaper).
+#  - CO2 (BEHG): price corridor 55-65 EUR/t in 2026 and 2027; EU ETS 2 for buildings starts 2028.
+#    Paths after 2028 are scenario assumptions (UBA projection report 2026 expects about 95 EUR/t
+#    in 2028). Values between the listed years are interpolated linearly.
+# All values are assumptions for planning, to be updated regularly.
+version: "2026-12"
+vat: 0.19
+co2_factor_gas_kg_per_kwh: 0.201     # BEHG standard value for natural gas (direct combustion)
+emission_factors_kg_per_kwh:         # for reporting the climate impact
+  gas: 0.201
+  electricity: 0.363                 # UBA, German electricity mix 2024
+  biomethane: 0.0
+biomethane_premium_eur_per_kwh: 0.06 # extra cost of the bio share over fossil gas, assumption
+
+scenarios:
+  low:
+    description: Moderate prices, CO2 price stays near today's level
+    gas_eur_per_kwh: 0.100
+    electricity_eur_per_kwh: 0.28
+    gas_price_change: 0.00
+    electricity_price_change: 0.00
+    maintenance_price_change: 0.02
+    co2_eur_per_t: {2027: 65, 2028: 65, 2046: 100}
+  medium:
+    description: Reference - ETS 2 starts 2028 at about 95 EUR/t and rises
+    gas_eur_per_kwh: 0.100
+    electricity_eur_per_kwh: 0.28
+    gas_price_change: 0.02
+    electricity_price_change: 0.01
+    maintenance_price_change: 0.02
+    co2_eur_per_t: {2027: 65, 2028: 95, 2035: 150, 2046: 200}
+  high:
+    description: Tight ETS 2 market and rising gas network charges
+    gas_eur_per_kwh: 0.100
+    electricity_eur_per_kwh: 0.28
+    gas_price_change: 0.04
+    electricity_price_change: 0.015
+    maintenance_price_change: 0.025
+    co2_eur_per_t: {2027: 65, 2028: 130, 2035: 250, 2046: 300}
