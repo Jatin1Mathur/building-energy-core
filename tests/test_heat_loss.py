@@ -22,7 +22,14 @@ def house() -> Building:
             Element(name="walls", type="wall", area_m2=150, u_value=1.4),
             Element(name="ceiling", type="roof", area_m2=100, u_value=0.8, temperature_factor=0.8),
             Element(name="floor", type="floor", area_m2=100, u_value=1.0, temperature_factor=0.6),
-            Element(name="windows", type="window", area_m2=30, u_value=2.8),
+            Element(
+                name="windows",
+                type="window",
+                area_m2=30,
+                u_value=2.8,
+                orientation="S",
+                g_value=0.75,
+            ),
         ],
     )
 
@@ -51,7 +58,9 @@ def test_result_summary_is_consistent(house):
 
 def test_better_windows_reduce_heat_loss(house):
     renovated = house.model_copy(deep=True)
-    renovated.elements[3] = Element(name="windows", type="window", area_m2=30, u_value=0.9)
+    renovated.elements[3] = Element(
+        name="windows", type="window", area_m2=30, u_value=0.9, orientation="S", g_value=0.5
+    )
     # 30 m² · (2.8 − 0.9) W/(m²·K) = 57 W/K less
     saved = transmission_coefficient_w_per_k(house) - transmission_coefficient_w_per_k(renovated)
     assert saved == pytest.approx(57.0)
@@ -82,6 +91,11 @@ def test_invalid_element_inputs_are_rejected(kwargs):
     base = {"name": "x", "type": "wall", "area_m2": 10, "u_value": 1.0}
     with pytest.raises(ValidationError):
         Element(**(base | kwargs))
+
+
+def test_window_without_orientation_is_rejected():
+    with pytest.raises(ValidationError, match="orientation"):
+        Element(name="w", type="window", area_m2=2, u_value=1.0, g_value=0.5)
 
 
 def test_duplicate_element_names_are_rejected():

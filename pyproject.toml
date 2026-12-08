@@ -13,6 +13,7 @@ authors = [{ name = "Jatin Mathur" }]
 dependencies = [
   "pydantic>=2.7",
   "numpy>=1.26",
+  "pyyaml>=6.0",
 ]
 
 [project.optional-dependencies]
@@ -20,6 +21,9 @@ dev = ["pytest>=8", "ruff>=0.6"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+building_energy = ["data/**/*.yaml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

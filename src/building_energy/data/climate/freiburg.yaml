@@ -1,0 +1,16 @@
+# Monthly climate normals for Freiburg im Breisgau, reference period 1991-2020.
+# Source: Deutscher Wetterdienst (DWD) Climate Data Center, 1 km grid data,
+# mean of 3x3 grid cells around the municipality centre
+# (as published on sonnenstunden-karte.de/gemeinde/freiburg-im-breisgau, retrieved 2026-12-08).
+# Station check: DWD station Freiburg (10803) 1991-2020, mean of daily max/min, January 2.9 °C, July 20.8 °C.
+name: Freiburg im Breisgau
+latitude_deg: 48.0
+longitude_deg: 7.85
+reference_period: 1991-2020
+source: DWD Climate Data Center, 1 km grid, 1991-2020 normals
+# Monthly mean air temperature, °C (Jan..Dec)
+temperatures_c: [2.8, 3.7, 7.3, 11.1, 15.2, 18.7, 20.5, 20.1, 15.7, 11.3, 6.4, 3.6]
+# Monthly global irradiation on a horizontal surface, kWh/m² (Jan..Dec), annual 1,170
+global_horizontal_kwh_m2: [29, 47, 89, 128, 155, 172, 175, 152, 106, 64, 32, 22]
+# Design outdoor temperature for heating systems. Assumption for Freiburg; check DIN/TS 12831-1.
+design_temperature_c: -12

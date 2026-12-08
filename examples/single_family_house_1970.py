@@ -17,7 +17,9 @@ house = Building(
         Element(
             name="cellar ceiling", type="floor", area_m2=100, u_value=1.0, temperature_factor=0.6
         ),
-        Element(name="windows", type="window", area_m2=30, u_value=2.8),
+        Element(
+            name="windows", type="window", area_m2=30, u_value=2.8, orientation="S", g_value=0.75
+        ),
     ],
 )
 
