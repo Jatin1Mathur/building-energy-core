@@ -1,5 +1,7 @@
 """Calculation core for building energy demand and renovation planning."""
 
+__version__ = "1.0.0"
+
 from building_energy.building import (
     Building,
     Element,
@@ -18,6 +20,7 @@ from building_energy.heat_loss import (
 )
 
 __all__ = [
+    "__version__",
     "Building",
     "DemandResult",
     "DemandSettings",
